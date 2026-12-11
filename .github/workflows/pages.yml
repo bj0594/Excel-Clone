@@ -1,0 +1,23 @@
+name: Pages
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: The live demo answers 200 with the right base href
+        run: |
+          curl --fail --silent --show-error --retry 5 --retry-delay 10 --retry-all-errors -o index.html https://bj0594.github.io/Excel-Clone/
+          grep -q '<base href="/Excel-Clone/" />' index.html
