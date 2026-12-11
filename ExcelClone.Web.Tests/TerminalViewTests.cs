@@ -51,4 +51,18 @@ public class TerminalViewTests : BunitContext
         // Assert
         Assert.Single(view.FindAll(".cursor"));
     }
+
+    [Fact]
+    public async Task TerminalView_KeyDown_PressesTheKey()
+    {
+        // Arrange
+        var view = Render<TerminalView>(parameters => parameters.Add(v => v.Terminal, _terminal));
+        Task<ConsoleKeyInfo> read = _terminal.ReadKeyAsync();
+
+        // Act
+        view.Find(".terminal").KeyDown(new KeyboardEventArgs { Key = "ArrowUp" });
+
+        // Assert
+        Assert.Equal(ConsoleKey.UpArrow, (await read).Key);
+    }
 }
