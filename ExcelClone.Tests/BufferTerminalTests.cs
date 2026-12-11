@@ -92,4 +92,23 @@ public class BufferTerminalTests
         Assert.Equal("abc", terminal.Line(0));
         Assert.Equal("def", terminal.Line(1));
     }
+
+    [Fact]
+    public void Segments_TextInTwoColours_GivesOnePartPerColour()
+    {
+        // Arrange
+        var terminal = new BufferTerminal(10, 3);
+        terminal.ForegroundColor = ConsoleColor.Yellow;
+        terminal.Write("ab");
+        terminal.ResetColor();
+        terminal.Write("c");
+
+        // Act
+        List<TerminalSegment> segments = terminal.Segments(0);
+
+        // Assert
+        Assert.Equal(
+            new[] { new TerminalSegment("ab", ConsoleColor.Yellow, false), new TerminalSegment("c", BufferTerminal.DefaultColor, false) },
+            segments);
+    }
 }
