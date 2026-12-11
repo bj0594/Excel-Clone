@@ -8,6 +8,7 @@ public class BufferTerminal : ITerminal
 
     private readonly char[,] _characters;
     private readonly ConsoleColor[,] _colors;
+    private readonly Queue<ConsoleKeyInfo> _keys = new();
     private TaskCompletionSource<ConsoleKeyInfo>? _waiting;
 
     public BufferTerminal(int width, int height)
@@ -74,6 +75,11 @@ public class BufferTerminal : ITerminal
 
     public Task<ConsoleKeyInfo> ReadKeyAsync()
     {
+        if (_keys.Count > 0)
+        {
+            return Task.FromResult(_keys.Dequeue());
+        }
+
         _waiting = new TaskCompletionSource<ConsoleKeyInfo>();
         return _waiting.Task;
     }
@@ -82,9 +88,15 @@ public class BufferTerminal : ITerminal
     // and otherwise waits in line until the program asks.
     public void Press(ConsoleKeyInfo key)
     {
-        TaskCompletionSource<ConsoleKeyInfo>? waiting = _waiting;
+        if (_waiting is null)
+        {
+            _keys.Enqueue(key);
+            return;
+        }
+
+        TaskCompletionSource<ConsoleKeyInfo> waiting = _waiting;
         _waiting = null;
-        waiting?.SetResult(key);
+        waiting.SetResult(key);
     }
 
     // The text on one line, without the spaces at the end.
