@@ -46,7 +46,12 @@ public class BufferTerminal : ITerminal
 
     public void WriteLine() => WriteLine("");
 
-    public void Clear() => throw new NotImplementedException();
+    public void Clear()
+    {
+        Fill();
+        CursorLeft = 0;
+        CursorTop = 0;
+    }
 
     public void SetCursorPosition(int left, int top)
     {
