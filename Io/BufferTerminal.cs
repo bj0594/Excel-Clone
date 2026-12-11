@@ -81,6 +81,7 @@ public class BufferTerminal : ITerminal
         }
 
         _waiting = new TaskCompletionSource<ConsoleKeyInfo>();
+        WaitingForKey?.Invoke();
         return _waiting.Task;
     }
 
