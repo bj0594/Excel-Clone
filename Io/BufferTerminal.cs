@@ -32,6 +32,11 @@ public class BufferTerminal : ITerminal
     {
         foreach (char character in text)
         {
+            if (CursorLeft >= Width)
+            {
+                NewLine();
+            }
+
             _characters[CursorTop, CursorLeft] = character;
             _colors[CursorTop, CursorLeft] = ForegroundColor;
             CursorLeft++;
