@@ -69,7 +69,7 @@ public class BufferTerminal : ITerminal
         CursorTop = Math.Clamp(top, 0, Height - 1);
     }
 
-    public void ResetColor() => throw new NotImplementedException();
+    public void ResetColor() => ForegroundColor = DefaultColor;
 
     public Task<ConsoleKeyInfo> ReadKeyAsync() => throw new NotImplementedException();
 
@@ -78,7 +78,35 @@ public class BufferTerminal : ITerminal
     // The text on one line, without the spaces at the end.
     public string Line(int top) => Text(top, 0, Width).TrimEnd();
 
-    public List<TerminalSegment> Segments(int top) => throw new NotImplementedException();
+    // The parts of one line, split where the colour changes and around the cursor.
+    // Spaces at the end are left out, unless the cursor is there.
+    public List<TerminalSegment> Segments(int top)
+    {
+        int end = 0;
+        for (int left = 0; left < Width; left++)
+        {
+            if (_characters[top, left] != ' ' || _colors[top, left] != DefaultColor)
+            {
+                end = left + 1;
+            }
+        }
+
+        List<TerminalSegment> segments = [];
+        int start = 0;
+        while (start < end)
+        {
+            int stop = start + 1;
+            while (stop < end && _colors[top, stop] == _colors[top, start])
+            {
+                stop++;
+            }
+
+            segments.Add(new TerminalSegment(Text(top, start, stop), _colors[top, start], false));
+            start = stop;
+        }
+
+        return segments;
+    }
 
     private void Fill()
     {
