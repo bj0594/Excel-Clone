@@ -2,7 +2,12 @@
     <div class="screen">
         @for (int top = 0; top < UsedLines(); top++)
         {
-            <div class="line">@Terminal.Line(top)</div>
+            <div class="line">
+                @foreach (TerminalSegment segment in Terminal.Segments(top))
+                {
+                    <span class="@ClassFor(segment)">@segment.Text</span>
+                }
+            </div>
         }
     </div>
 </div>
@@ -24,4 +29,7 @@
 
         return 0;
     }
+
+    private static string ClassFor(TerminalSegment segment) =>
+        $"c-{segment.Color.ToString().ToLowerInvariant()}";
 }
