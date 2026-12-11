@@ -48,7 +48,11 @@ public class BufferTerminal : ITerminal
 
     public void Clear() => throw new NotImplementedException();
 
-    public void SetCursorPosition(int left, int top) => throw new NotImplementedException();
+    public void SetCursorPosition(int left, int top)
+    {
+        CursorLeft = Math.Clamp(left, 0, Width - 1);
+        CursorTop = Math.Clamp(top, 0, Height - 1);
+    }
 
     public void ResetColor() => throw new NotImplementedException();
 
