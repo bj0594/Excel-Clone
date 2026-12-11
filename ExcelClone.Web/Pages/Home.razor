@@ -1,3 +1,23 @@
 @page "/"
 
-@* The live demo: the program in a terminal on the page. The test for it comes first. *@
+<TerminalView Terminal="_terminal" />
+
+@code {
+    // Wide enough for a table with all eight columns, and tall enough for twelve rows and the operations.
+    private readonly BufferTerminal _terminal = new(150, 50);
+
+    protected override void OnInitialized()
+    {
+        Terminal.Current = _terminal;
+        _ = RunAsync();
+    }
+
+    // In the browser there is nowhere to quit to, so the program starts again.
+    private static async Task RunAsync()
+    {
+        while (true)
+        {
+            await ExcelCloneApp.RunAsync();
+        }
+    }
+}
