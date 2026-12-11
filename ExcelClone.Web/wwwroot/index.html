@@ -20,6 +20,17 @@
         Something went wrong.
         <a href="." class="reload">Reload</a>
     </div>
+    <script>
+        // The arrow keys, space and the page keys belong to the program while the terminal has focus.
+        // Without this, they also scroll the page, and the portfolio page around the demo.
+        // Click outside the terminal to use them on the page again.
+        const terminalKeys = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " ", "PageUp", "PageDown", "Home", "End"];
+        document.addEventListener("keydown", e => {
+            if (terminalKeys.includes(e.key) && e.target instanceof Element && e.target.closest(".terminal")) {
+                e.preventDefault();
+            }
+        });
+    </script>
     <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
 </body>
 
