@@ -23,4 +23,18 @@ public class TerminalViewTests : BunitContext
         // Assert
         Assert.Equal(new[] { "hello", "world" }, view.FindAll(".screen .line").Select(line => line.TextContent));
     }
+
+    [Fact]
+    public void TerminalView_ColouredText_GetsTheColourAsAClass()
+    {
+        // Arrange
+        _terminal.ForegroundColor = ConsoleColor.Yellow;
+        _terminal.Write("ab");
+
+        // Act
+        var view = Render<TerminalView>(parameters => parameters.Add(v => v.Terminal, _terminal));
+
+        // Assert
+        Assert.Equal("ab", view.Find(".line span.c-yellow").TextContent);
+    }
 }
