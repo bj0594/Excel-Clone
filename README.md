@@ -2,6 +2,8 @@
 
 A small terminal-based spreadsheet application written in C#.
 
+Live demo in the browser: https://bj0594.github.io/Excel-Clone/
+
 The project was created as a practical way to explore generic classes, generic collections, interfaces, type detection, and object-oriented design. A separate xUnit test project was later added to test the generic `Container<T>` implementation from the assignment.
 
 ## Features
@@ -47,19 +49,37 @@ ExcelClone/
 │   ├── Table.cs
 │   ├── TableSize.cs
 │   └── TypeProfile.cs
+├── Io/
+│   ├── BrowserKeys.cs
+│   ├── BufferTerminal.cs
+│   ├── ITerminal.cs
+│   ├── SystemTerminal.cs
+│   ├── Terminal.cs
+│   └── TerminalSegment.cs
 ├── Operations/
 │   └── OperationExecutor.cs
 ├── Rendering/
 │   ├── OperationRenderer.cs
 │   └── TableRenderer.cs
 ├── ExcelClone.Tests/
+│   ├── BrowserKeysTests.cs
+│   ├── BufferTerminalTests.cs
 │   ├── ContainerTests.cs
+│   ├── ExcelCloneAppTests.cs
 │   ├── README.md
 │   └── ExcelClone.Tests.csproj
+├── ExcelClone.Web/
+│   ├── Components/TerminalView.razor
+│   ├── Pages/Home.razor
+│   └── wwwroot/
+├── ExcelClone.Web.Tests/
+│   ├── HomeTests.cs
+│   └── TerminalViewTests.cs
 ├── Properties/
 │   └── AssemblyInfo.cs
 ├── ExcelClone.csproj
 ├── ExcelClone.slnx
+├── ExcelCloneApp.cs
 ├── Program.cs
 └── README.md
 ```
@@ -196,18 +216,39 @@ For example, the same implementation could be used with API models, database ent
 
 `Cell<T>` could similarly be part of a larger data-processing system where values of different types need to be stored and handled consistently.
 
+## Live Demo in the Browser
+
+The same program runs in the browser at https://bj0594.github.io/Excel-Clone/, published by `.github/workflows/pages.yml` on every push.
+
+A browser has no console, and it cannot stop and wait for a key the way `Console.ReadKey` does. The program therefore writes to `Terminal` instead of `Console`:
+
+- `ITerminal` has what the program needs from a terminal: the same as `Console`, except that reading a key is async (`ReadKeyAsync`).
+- `Terminal` is used like `Console`, and passes everything on to `Terminal.Current`.
+- In the terminal, `Program` sets `Terminal.Current` to `SystemTerminal`, which is the real console.
+- In the browser, the page sets it to `BufferTerminal`, which keeps the screen in memory. `TerminalView` shows it, and sends the keys from the keyboard to it through `BrowserKeys`.
+
+`ExcelClone.Web` does not copy the program. Its project file includes the same source files as the terminal application, except `Program.cs` and `SystemTerminal`. On a touch screen, the page shows buttons for the arrow keys, `Enter`, `Esc` and `Backspace`, and a text field for typing.
+
+To run the demo locally:
+
+```bash
+dotnet run --project ExcelClone.Web
+```
+
 ## Testing
 
 The project contains a separate xUnit test project in `ExcelClone.Tests`.
 
-The tests focus on `Container<T>` and its `IContainer<T>` contract. They cover normal functionality, state changes, invalid indexes, duplicate values, empty containers, nullable values, multiple generic types, and interface usage.
+The tests in `ExcelClone.Tests` cover `Container<T>` and its `IContainer<T>` contract, the screen in memory (`BufferTerminal`), the keys from the browser (`BrowserKeys`), and the program itself run against a `BufferTerminal` (`ExcelCloneAppTests`).
+
+`ExcelClone.Web.Tests` tests the page with bUnit: the lines, colours and cursor on the screen, the keyboard, the buttons and text field on a touch screen, and that the page starts the program.
 
 The tests use Arrange–Act–Assert and data-driven testing with `[Theory]` and `[InlineData]`.
 
 To run all tests from the solution root:
 
 ```bash
-dotnet test
+dotnet test ExcelClone.slnx
 ```
 
 More information about the test design and coverage can be found in `ExcelClone.Tests/README.md`.
@@ -217,6 +258,9 @@ More information about the test design and coverage can be found in `ExcelClone.
 - C#
 - .NET
 - Console application
+- Blazor WebAssembly
+- bUnit
+- GitHub Actions and GitHub Pages
 - Generics
 - Generic collections
 - Interfaces
