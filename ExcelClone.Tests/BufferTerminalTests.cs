@@ -32,4 +32,19 @@ public class BufferTerminalTests
         Assert.Equal("ab", terminal.Line(0));
         Assert.Equal("c", terminal.Line(1));
     }
+
+    [Fact]
+    public void SetCursorPosition_ThenWrite_WritesOverWhatIsThere()
+    {
+        // Arrange
+        var terminal = new BufferTerminal(10, 3);
+        terminal.Write("abc");
+
+        // Act
+        terminal.SetCursorPosition(1, 0);
+        terminal.Write("X");
+
+        // Assert
+        Assert.Equal("aXc", terminal.Line(0));
+    }
 }
