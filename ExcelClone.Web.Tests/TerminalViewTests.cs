@@ -65,4 +65,18 @@ public class TerminalViewTests : BunitContext
         // Assert
         Assert.Equal(ConsoleKey.UpArrow, (await read).Key);
     }
+
+    [Fact]
+    public async Task TerminalView_TouchKey_PressesTheKey()
+    {
+        // Arrange
+        var view = Render<TerminalView>(parameters => parameters.Add(v => v.Terminal, _terminal));
+        Task<ConsoleKeyInfo> read = _terminal.ReadKeyAsync();
+
+        // Act
+        view.Find("button[data-key=Enter]").Click();
+
+        // Assert
+        Assert.Equal(ConsoleKey.Enter, (await read).Key);
+    }
 }
