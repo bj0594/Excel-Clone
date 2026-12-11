@@ -1,3 +1,12 @@
+/* The font for the screen, served from the site itself. Every character has the same width,
+   also the lines of the boxes (─ │ ┌ ┼), so the borders line up on every device.
+   Without it, a phone may take the lines from another font, and the table gets crooked. */
+@font-face {
+    font-family: "DejaVu Sans Mono";
+    src: url("../fonts/dejavu-sans-mono.woff") format("woff");
+    font-display: block;
+}
+
 /* The live demo: a terminal that fills the page, so it fits the window on the portfolio site */
 :root {
     --bg: #0d0d0d;
@@ -47,7 +56,7 @@ body {
     min-height: 100vh;
     padding: 0.9rem 1rem;
     outline: none;
-    font-family: Consolas, "Cascadia Mono", "SF Mono", Menlo, monospace;
+    font-family: "DejaVu Sans Mono", monospace;
     font-size: clamp(9px, 1.35vw, 15px);
     line-height: 1.35;
     cursor: text;
