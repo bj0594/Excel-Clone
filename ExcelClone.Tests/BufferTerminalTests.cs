@@ -47,4 +47,21 @@ public class BufferTerminalTests
         // Assert
         Assert.Equal("aXc", terminal.Line(0));
     }
+
+    [Fact]
+    public void Clear_AfterText_EmptiesTheScreenAndStartsAtTheTop()
+    {
+        // Arrange
+        var terminal = new BufferTerminal(10, 3);
+        terminal.WriteLine("ab");
+        terminal.Write("cd");
+
+        // Act
+        terminal.Clear();
+        terminal.Write("e");
+
+        // Assert
+        Assert.Equal("e", terminal.Line(0));
+        Assert.Equal("", terminal.Line(1));
+    }
 }
