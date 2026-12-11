@@ -8,6 +8,7 @@ public class BufferTerminal : ITerminal
 
     private readonly char[,] _characters;
     private readonly ConsoleColor[,] _colors;
+    private TaskCompletionSource<ConsoleKeyInfo>? _waiting;
 
     public BufferTerminal(int width, int height)
     {
@@ -71,9 +72,20 @@ public class BufferTerminal : ITerminal
 
     public void ResetColor() => ForegroundColor = DefaultColor;
 
-    public Task<ConsoleKeyInfo> ReadKeyAsync() => throw new NotImplementedException();
+    public Task<ConsoleKeyInfo> ReadKeyAsync()
+    {
+        _waiting = new TaskCompletionSource<ConsoleKeyInfo>();
+        return _waiting.Task;
+    }
 
-    public void Press(ConsoleKeyInfo key) => throw new NotImplementedException();
+    // A key from the keyboard in the browser. It goes to the program if it waits for one,
+    // and otherwise waits in line until the program asks.
+    public void Press(ConsoleKeyInfo key)
+    {
+        TaskCompletionSource<ConsoleKeyInfo>? waiting = _waiting;
+        _waiting = null;
+        waiting?.SetResult(key);
+    }
 
     // The text on one line, without the spaces at the end.
     public string Line(int top) => Text(top, 0, Width).TrimEnd();
