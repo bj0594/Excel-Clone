@@ -13,7 +13,8 @@ public static class BrowserKeys
         "Enter" => Special(ConsoleKey.Enter, '\r', shift),
         "Escape" => Special(ConsoleKey.Escape, '\u001b', shift),
         "Backspace" => Special(ConsoleKey.Backspace, '\b', shift),
-        _ => Character(key[0], shift),
+        _ when key.Length == 1 => Character(key[0], shift),
+        _ => null,
     };
 
     private static ConsoleKeyInfo Special(ConsoleKey key, char character, bool shift) =>
