@@ -91,17 +91,27 @@ public class BufferTerminal : ITerminal
             }
         }
 
+        bool cursorHere = CursorVisible && CursorTop == top && CursorLeft < Width;
+        if (cursorHere)
+        {
+            end = Math.Max(end, CursorLeft + 1);
+        }
+
         List<TerminalSegment> segments = [];
         int start = 0;
         while (start < end)
         {
+            bool isCursor = cursorHere && start == CursorLeft;
             int stop = start + 1;
-            while (stop < end && _colors[top, stop] == _colors[top, start])
+            while (!isCursor
+                && stop < end
+                && _colors[top, stop] == _colors[top, start]
+                && !(cursorHere && stop == CursorLeft))
             {
                 stop++;
             }
 
-            segments.Add(new TerminalSegment(Text(top, start, stop), _colors[top, start], false));
+            segments.Add(new TerminalSegment(Text(top, start, stop), _colors[top, start], isCursor));
             start = stop;
         }
 
