@@ -38,9 +38,13 @@ public class BufferTerminal : ITerminal
         }
     }
 
-    public void WriteLine(string text) => throw new NotImplementedException();
+    public void WriteLine(string text)
+    {
+        Write(text);
+        NewLine();
+    }
 
-    public void WriteLine() => throw new NotImplementedException();
+    public void WriteLine() => WriteLine("");
 
     public void Clear() => throw new NotImplementedException();
 
@@ -67,6 +71,12 @@ public class BufferTerminal : ITerminal
                 _colors[top, left] = DefaultColor;
             }
         }
+    }
+
+    private void NewLine()
+    {
+        CursorLeft = 0;
+        CursorTop++;
     }
 
     private string Text(int top, int start, int stop)
