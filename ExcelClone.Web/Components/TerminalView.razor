@@ -1,3 +1,5 @@
+@implements IDisposable
+
 <div class="terminal" tabindex="0" @onkeydown="OnKeyDown">
     <div class="screen">
         @for (int top = 0; top < UsedLines(); top++)
@@ -42,6 +44,13 @@
     ];
 
     private string _text = "";
+
+    // The program says when it waits for a key: then it is done drawing, and the screen is shown again.
+    protected override void OnInitialized() => Terminal.WaitingForKey += Refresh;
+
+    private void Refresh() => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Terminal.WaitingForKey -= Refresh;
 
     // The lines down to the last one with something on it, so the empty rows below are not shown.
     private int UsedLines()
