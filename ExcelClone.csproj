@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -6,6 +6,11 @@
     <RootNamespace>ExcelClone</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!-- The test projects and the web project are in folders inside this one, and build on their own. -->
+  <PropertyGroup>
+    <DefaultItemExcludes>$(DefaultItemExcludes);ExcelClone.Web/**;ExcelClone.Web.Tests/**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>

@@ -1,4 +1,6 @@
 <Solution>
   <Project Path="ExcelClone.csproj" />
   <Project Path="ExcelClone.Tests/ExcelClone.Tests.csproj" />
+  <Project Path="ExcelClone.Web/ExcelClone.Web.csproj" />
+  <Project Path="ExcelClone.Web.Tests/ExcelClone.Web.Tests.csproj" />
 </Solution>

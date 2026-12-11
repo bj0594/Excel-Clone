@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+    <RootNamespace>ExcelClone.Web</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.10" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.10" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- The program itself, from the folders above: the same code that runs in the terminal.
+       Program.cs and SystemTerminal stay out, since they use the real console. -->
+  <ItemGroup>
+    <Compile Include="..\Data\**\*.cs;..\Models\**\*.cs;..\Input\**\*.cs;..\Operations\**\*.cs;..\Rendering\**\*.cs;..\ExcelCloneApp.cs" />
+    <Compile Include="..\Io\**\*.cs" Exclude="..\Io\SystemTerminal.cs" />
+  </ItemGroup>
+
+</Project>
