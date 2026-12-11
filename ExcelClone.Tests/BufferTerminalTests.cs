@@ -161,4 +161,19 @@ public class BufferTerminalTests
         Assert.True(read.IsCompleted);
         Assert.Equal(y, await read);
     }
+
+    [Fact]
+    public void ReadKeyAsync_NoKeyYet_TellsThatItIsWaiting()
+    {
+        // Arrange
+        var terminal = new BufferTerminal(10, 3);
+        bool waiting = false;
+        terminal.WaitingForKey += () => waiting = true;
+
+        // Act
+        _ = terminal.ReadKeyAsync();
+
+        // Assert
+        Assert.True(waiting);
+    }
 }
