@@ -23,4 +23,17 @@ public class BrowserKeysTests
         // Assert
         Assert.Equal<ConsoleKeyInfo?>(new ConsoleKeyInfo(character, key, false, false, false), result);
     }
+
+    [Theory]
+    [InlineData("Shift")]
+    [InlineData("Tab")]
+    [InlineData("F5")]
+    public void FromBrowser_KeyWithoutACharacter_GivesNothing(string browserKey)
+    {
+        // Act
+        ConsoleKeyInfo? result = BrowserKeys.FromBrowser(browserKey, false);
+
+        // Assert
+        Assert.Null(result);
+    }
 }
