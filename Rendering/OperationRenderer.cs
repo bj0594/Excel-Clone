@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ExcelClone.Io;
 using ExcelClone.Models;
 
 namespace ExcelClone.Rendering;
@@ -20,7 +21,7 @@ internal static class OperationRenderer
         int activeOperation,
         string? operationResult = null)
     {
-        Console.ResetColor();
+        Terminal.ResetColor();
 
         // Analyze each column once per render.
         // The same profile is reused by all operation rows.
@@ -40,7 +41,7 @@ internal static class OperationRenderer
         // OPERATION TOP
         // ========================================
 
-        Console.WriteLine(
+        Terminal.WriteLine(
             BuildTopBorder(
                 table.ColumnCount));
 
@@ -65,11 +66,11 @@ internal static class OperationRenderer
         // OPERATION BOTTOM
         // ========================================
 
-        Console.WriteLine(
+        Terminal.WriteLine(
             BuildBottomBorder(
                 table.ColumnCount));
 
-        Console.ResetColor();
+        Terminal.ResetColor();
     }
 
     private static void RenderOperationRow(
@@ -80,7 +81,7 @@ internal static class OperationRenderer
         int operationRow,
         string? operationResult)
     {
-        Console.Write(
+        Terminal.Write(
             "│");
 
         for (int column = 0;
@@ -124,12 +125,12 @@ internal static class OperationRenderer
             if (column <
                 table.ColumnCount - 1)
             {
-                Console.Write(
+                Terminal.Write(
                     "│");
             }
         }
 
-        Console.WriteLine(
+        Terminal.WriteLine(
             "│");
     }
 
@@ -159,20 +160,20 @@ internal static class OperationRenderer
             text.PadRight(
                 CellWidth);
 
-        Console.Write(
+        Terminal.Write(
             " ");
 
-        Console.ForegroundColor =
+        Terminal.ForegroundColor =
             selected
                 ? ConsoleColor.White
                 : ConsoleColor.DarkGray;
 
-        Console.Write(
+        Terminal.Write(
             text);
 
-        Console.ResetColor();
+        Terminal.ResetColor();
 
-        Console.Write(
+        Terminal.Write(
             " ");
     }
 

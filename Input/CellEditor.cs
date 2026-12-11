@@ -1,4 +1,5 @@
 using ExcelClone.Data;
+using ExcelClone.Io;
 using ExcelClone.Models;
 using ExcelClone.Rendering;
 
@@ -8,7 +9,7 @@ internal static class CellEditor
 {
     private const int CellWidth = 15;
 
-    public static EditResult Edit(
+    public static async Task<EditResult> EditAsync(
         Table table,
         int displayRow,
         int column,
@@ -56,7 +57,7 @@ internal static class CellEditor
         while (true)
         {
             ConsoleKeyInfo key =
-                Console.ReadKey(true);
+                await Terminal.ReadKeyAsync();
 
             switch (key.Key)
             {
@@ -68,7 +69,7 @@ internal static class CellEditor
                         column,
                         buffer);
 
-                    Console.CursorVisible = false;
+                    Terminal.CursorVisible = false;
 
                     return EditResult.Stay;
 
@@ -89,7 +90,7 @@ internal static class CellEditor
                         column,
                         buffer);
 
-                    Console.CursorVisible = false;
+                    Terminal.CursorVisible = false;
 
                     return EditResult.MoveUp;
 
@@ -101,7 +102,7 @@ internal static class CellEditor
                         column,
                         buffer);
 
-                    Console.CursorVisible = false;
+                    Terminal.CursorVisible = false;
 
                     return EditResult.MoveDown;
 
@@ -113,7 +114,7 @@ internal static class CellEditor
                         column,
                         buffer);
 
-                    Console.CursorVisible = false;
+                    Terminal.CursorVisible = false;
 
                     return EditResult.MoveLeft;
 
@@ -125,7 +126,7 @@ internal static class CellEditor
                         column,
                         buffer);
 
-                    Console.CursorVisible = false;
+                    Terminal.CursorVisible = false;
 
                     return EditResult.MoveRight;
 
@@ -198,11 +199,11 @@ internal static class CellEditor
         int column,
         string buffer)
     {
-        Console.CursorVisible = false;
+        Terminal.CursorVisible = false;
 
-        Console.Clear();
+        Terminal.Clear();
 
-        Console.SetCursorPosition(
+        Terminal.SetCursorPosition(
             0,
             0);
 
@@ -221,7 +222,7 @@ internal static class CellEditor
             column,
             buffer);
 
-        Console.CursorVisible = true;
+        Terminal.CursorVisible = true;
     }
 
     // Updates only the edited cell while the user is typing,
@@ -239,7 +240,7 @@ internal static class CellEditor
             CalculateInputCursorY(
                 displayRow);
 
-        Console.SetCursorPosition(
+        Terminal.SetCursorPosition(
             x,
             y);
 
@@ -248,7 +249,7 @@ internal static class CellEditor
                 buffer,
                 CellWidth);
 
-        Console.Write(
+        Terminal.Write(
             visibleText.PadRight(
                 CellWidth));
 
@@ -257,11 +258,11 @@ internal static class CellEditor
                 buffer.Length,
                 CellWidth);
 
-        Console.SetCursorPosition(
+        Terminal.SetCursorPosition(
             x + cursorOffset,
             y);
 
-        Console.CursorVisible = true;
+        Terminal.CursorVisible = true;
     }
 
     private static void PositionCursor(
@@ -282,7 +283,7 @@ internal static class CellEditor
                 buffer.Length,
                 CellWidth);
 
-        Console.SetCursorPosition(
+        Terminal.SetCursorPosition(
             x + cursorOffset,
             y);
     }
@@ -293,11 +294,11 @@ internal static class CellEditor
         int displayRow,
         int column)
     {
-        Console.CursorVisible = false;
+        Terminal.CursorVisible = false;
 
-        Console.Clear();
+        Terminal.Clear();
 
-        Console.SetCursorPosition(
+        Terminal.SetCursorPosition(
             0,
             0);
 
@@ -311,7 +312,7 @@ internal static class CellEditor
             0,
             null);
 
-        Console.CursorVisible = false;
+        Terminal.CursorVisible = false;
     }
 
     private static int CalculateInputCursorX(

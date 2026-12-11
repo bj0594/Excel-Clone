@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ExcelClone.Io;
 using ExcelClone.Models;
 
 namespace ExcelClone.Rendering;
@@ -25,20 +26,20 @@ internal static class TableRenderer
         int activeOperation,
         string? operationResult)
     {
-        Console.ResetColor();
+        Terminal.ResetColor();
 
         // ========================================
         // HEADER
         // ========================================
 
-        Console.ForegroundColor =
+        Terminal.ForegroundColor =
             HeaderBorderColor;
 
-        Console.WriteLine(
+        Terminal.WriteLine(
             BuildTopBorder(
                 table.ColumnCount));
 
-        Console.ResetColor();
+        Terminal.ResetColor();
 
         RenderHeaderRow(
             table,
@@ -49,20 +50,20 @@ internal static class TableRenderer
             editingValue,
             editing);
 
-        Console.ForegroundColor =
+        Terminal.ForegroundColor =
             HeaderBorderColor;
 
-        Console.WriteLine(
+        Terminal.WriteLine(
             BuildBottomBorder(
                 table.ColumnCount));
 
-        Console.ResetColor();
+        Terminal.ResetColor();
 
         // ========================================
         // DATA
         // ========================================
 
-        Console.WriteLine(
+        Terminal.WriteLine(
             BuildTopBorder(
                 table.ColumnCount));
 
@@ -107,7 +108,7 @@ internal static class TableRenderer
             activeOperation,
             operationResult);
 
-        Console.ResetColor();
+        Terminal.ResetColor();
     }
 
     // ============================================
@@ -121,13 +122,13 @@ internal static class TableRenderer
         string? editingValue,
         bool editing)
     {
-        Console.ForegroundColor =
+        Terminal.ForegroundColor =
             HeaderBorderColor;
 
-        Console.Write(
+        Terminal.Write(
             "│");
 
-        Console.ResetColor();
+        Terminal.ResetColor();
 
         for (int column = 0;
              column < table.ColumnCount;
@@ -173,23 +174,23 @@ internal static class TableRenderer
             if (column <
                 table.ColumnCount - 1)
             {
-                Console.ForegroundColor =
+                Terminal.ForegroundColor =
                     HeaderBorderColor;
 
-                Console.Write(
+                Terminal.Write(
                     "│");
 
-                Console.ResetColor();
+                Terminal.ResetColor();
             }
         }
 
-        Console.ForegroundColor =
+        Terminal.ForegroundColor =
             HeaderBorderColor;
 
-        Console.WriteLine(
+        Terminal.WriteLine(
             "│");
 
-        Console.ResetColor();
+        Terminal.ResetColor();
     }
 
     private static void RenderHeaderCellContent(
@@ -213,21 +214,21 @@ internal static class TableRenderer
             .PadRight(
                 CellWidth);
 
-        Console.Write(
+        Terminal.Write(
             " ");
 
-        Console.ForegroundColor =
+        Terminal.ForegroundColor =
             placeholder &&
             !active
                 ? ConsoleColor.DarkGray
                 : ConsoleColor.White;
 
-        Console.Write(
+        Terminal.Write(
             text);
 
-        Console.ResetColor();
+        Terminal.ResetColor();
 
-        Console.Write(
+        Terminal.Write(
             " ");
     }
 
@@ -244,9 +245,9 @@ internal static class TableRenderer
         string? editingValue,
         bool editing)
     {
-        Console.ResetColor();
+        Terminal.ResetColor();
 
-        Console.Write(
+        Terminal.Write(
             "│");
 
         for (int column = 0;
@@ -276,15 +277,15 @@ internal static class TableRenderer
             if (column <
                 table.ColumnCount - 1)
             {
-                Console.Write(
+                Terminal.Write(
                     "│");
             }
         }
 
-        Console.WriteLine(
+        Terminal.WriteLine(
             "│");
 
-        Console.ResetColor();
+        Terminal.ResetColor();
     }
 
     private static void RenderDataCellContent(
@@ -307,7 +308,7 @@ internal static class TableRenderer
             .PadRight(
                 CellWidth);
 
-        Console.Write(
+        Terminal.Write(
             " " +
             text +
             " ");
@@ -320,9 +321,9 @@ internal static class TableRenderer
     private static void RenderDataMiddleBorder(
         int columnCount)
     {
-        Console.ResetColor();
+        Terminal.ResetColor();
 
-        Console.WriteLine(
+        Terminal.WriteLine(
             BuildMiddleBorder(
                 columnCount));
     }
@@ -330,9 +331,9 @@ internal static class TableRenderer
     private static void RenderDataBottomBorder(
         int columnCount)
     {
-        Console.ResetColor();
+        Terminal.ResetColor();
 
-        Console.WriteLine(
+        Terminal.WriteLine(
             BuildBottomBorder(
                 columnCount));
     }

@@ -1,3 +1,4 @@
+using ExcelClone.Io;
 using ExcelClone.Models;
 using ExcelClone.Operations;
 using ExcelClone.Rendering;
@@ -13,7 +14,7 @@ internal static class TableEditor
         Operations
     }
 
-    public static void Run(Table table)
+    public static async Task RunAsync(Table table)
     {
         int activeRow = 0;
         int activeColumn = 0;
@@ -35,7 +36,7 @@ internal static class TableEditor
         while (true)
         {
             ConsoleKeyInfo key =
-                Console.ReadKey(true);
+                await Terminal.ReadKeyAsync();
 
             switch (key.Key)
             {
@@ -96,7 +97,7 @@ internal static class TableEditor
                         operationResult = null;
 
                         EditResult editResult =
-                            CellEditor.Edit(
+                            await CellEditor.EditAsync(
                                 table,
                                 activeRow,
                                 activeColumn,
@@ -132,7 +133,7 @@ internal static class TableEditor
                         FocusArea.Table)
                     {
                         EditResult editResult =
-                            CellEditor.Edit(
+                            await CellEditor.EditAsync(
                                 table,
                                 activeRow,
                                 activeColumn,
@@ -167,7 +168,7 @@ internal static class TableEditor
                             key.KeyChar))
                     {
                         EditResult editResult =
-                            CellEditor.Edit(
+                            await CellEditor.EditAsync(
                                 table,
                                 activeRow,
                                 activeColumn,
@@ -550,9 +551,9 @@ internal static class TableEditor
         int activeOperation,
         string? operationResult)
     {
-        Console.CursorVisible = false;
+        Terminal.CursorVisible = false;
 
-        Console.SetCursorPosition(
+        Terminal.SetCursorPosition(
             0,
             0);
 

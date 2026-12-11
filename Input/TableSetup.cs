@@ -1,3 +1,4 @@
+using ExcelClone.Io;
 using ExcelClone.Models;
 
 namespace ExcelClone.Input;
@@ -16,7 +17,7 @@ internal static class TableSetup
         Rows
     }
 
-    public static TableSize Create()
+    public static async Task<TableSize> CreateAsync()
     {
         int rows = 4;
         int columns = 3;
@@ -32,7 +33,7 @@ internal static class TableSetup
                 selected);
 
             ConsoleKey key =
-                Console.ReadKey(true).Key;
+                (await Terminal.ReadKeyAsync()).Key;
 
             switch (key)
             {
@@ -96,32 +97,32 @@ internal static class TableSetup
         int columns,
         Selection selected)
     {
-        Console.Clear();
+        Terminal.Clear();
 
-        Console.WriteLine(
+        Terminal.WriteLine(
             "============================================");
 
-        Console.WriteLine(
+        Terminal.WriteLine(
             "                 CREATE TABLE");
 
-        Console.WriteLine(
+        Terminal.WriteLine(
             "============================================");
 
-        Console.WriteLine();
+        Terminal.WriteLine();
 
-        Console.WriteLine(
+        Terminal.WriteLine(
             "↑ / ↓  Select Columns or Rows");
 
-        Console.WriteLine(
+        Terminal.WriteLine(
             "← / →  Change selected value");
 
-        Console.WriteLine(
+        Terminal.WriteLine(
             "Enter   Create table");
 
-        Console.WriteLine(
+        Terminal.WriteLine(
             "Esc     Quit");
 
-        Console.WriteLine();
+        Terminal.WriteLine();
 
         DrawSelector(
             "Columns",
@@ -182,7 +183,7 @@ internal static class TableSetup
                 ? ">"
                 : " ";
 
-        Console.WriteLine(
+        Terminal.WriteLine(
             $"{marker} {label,-10}[ {value,2} ]   ({minimum}-{maximum})");
     }
 }
