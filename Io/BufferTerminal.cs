@@ -28,7 +28,15 @@ public class BufferTerminal : ITerminal
     // Raised when the program waits for a key: then the screen is ready to be shown.
     public event Action? WaitingForKey;
 
-    public void Write(string text) => throw new NotImplementedException();
+    public void Write(string text)
+    {
+        foreach (char character in text)
+        {
+            _characters[CursorTop, CursorLeft] = character;
+            _colors[CursorTop, CursorLeft] = ForegroundColor;
+            CursorLeft++;
+        }
+    }
 
     public void WriteLine(string text) => throw new NotImplementedException();
 
@@ -44,7 +52,8 @@ public class BufferTerminal : ITerminal
 
     public void Press(ConsoleKeyInfo key) => throw new NotImplementedException();
 
-    public string Line(int top) => throw new NotImplementedException();
+    // The text on one line, without the spaces at the end.
+    public string Line(int top) => Text(top, 0, Width).TrimEnd();
 
     public List<TerminalSegment> Segments(int top) => throw new NotImplementedException();
 
@@ -58,5 +67,16 @@ public class BufferTerminal : ITerminal
                 _colors[top, left] = DefaultColor;
             }
         }
+    }
+
+    private string Text(int top, int start, int stop)
+    {
+        char[] characters = new char[stop - start];
+        for (int left = start; left < stop; left++)
+        {
+            characters[left - start] = _characters[top, left];
+        }
+
+        return new string(characters);
     }
 }
