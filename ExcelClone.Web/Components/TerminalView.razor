@@ -20,6 +20,10 @@
             <button type="button" data-key="@name" @onclick="() => PressNamed(name)">@label</button>
         }
     </div>
+    <div class="type-row">
+        <input class="type-box" placeholder="Type here" aria-label="Text to type" @bind="_text" @bind:event="oninput" />
+        <button type="button" class="send" @onclick="SendText">Send</button>
+    </div>
 </div>
 
 @code {
@@ -36,6 +40,8 @@
         ("Escape", "Esc"),
         ("Backspace", "⌫"),
     ];
+
+    private string _text = "";
 
     // The lines down to the last one with something on it, so the empty rows below are not shown.
     private int UsedLines()
@@ -66,4 +72,15 @@
     }
 
     private void PressNamed(string name) => Send(name, false);
+
+    // Each character typed on the phone goes to the program as a key, one after the other.
+    private void SendText()
+    {
+        foreach (char character in _text)
+        {
+            Send(character.ToString(), char.IsUpper(character));
+        }
+
+        _text = "";
+    }
 }
