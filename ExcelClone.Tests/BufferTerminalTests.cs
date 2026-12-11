@@ -111,4 +111,21 @@ public class BufferTerminalTests
             new[] { new TerminalSegment("ab", ConsoleColor.Yellow, false), new TerminalSegment("c", BufferTerminal.DefaultColor, false) },
             segments);
     }
+
+    [Fact]
+    public void Segments_CursorVisible_MarksTheCursorCell()
+    {
+        // Arrange
+        var terminal = new BufferTerminal(10, 3);
+        terminal.CursorVisible = true;
+        terminal.Write("ab");
+
+        // Act
+        terminal.SetCursorPosition(1, 0);
+
+        // Assert
+        Assert.Equal(
+            new[] { new TerminalSegment("a", BufferTerminal.DefaultColor, false), new TerminalSegment("b", BufferTerminal.DefaultColor, true) },
+            terminal.Segments(0));
+    }
 }
