@@ -37,6 +37,11 @@ public class BufferTerminal : ITerminal
                 NewLine();
             }
 
+            if (CursorTop >= Height)
+            {
+                return;
+            }
+
             _characters[CursorTop, CursorLeft] = character;
             _colors[CursorTop, CursorLeft] = ForegroundColor;
             CursorLeft++;
