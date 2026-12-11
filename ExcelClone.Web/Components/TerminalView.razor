@@ -1,6 +1,7 @@
 @implements IDisposable
 
 <div class="terminal" tabindex="0" @onkeydown="OnKeyDown">
+    <p class="hint">Click here, and use your keyboard</p>
     <div class="screen">
         @for (int top = 0; top < UsedLines(); top++)
         {
