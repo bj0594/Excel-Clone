@@ -145,4 +145,20 @@ public class BufferTerminalTests
         Assert.False(doneBefore);
         Assert.Equal(enter, await read);
     }
+
+    [Fact]
+    public async Task ReadKeyAsync_KeyPressedBefore_GivesItAtOnce()
+    {
+        // Arrange
+        var terminal = new BufferTerminal(10, 3);
+        var y = new ConsoleKeyInfo('y', ConsoleKey.Y, false, false, false);
+        terminal.Press(y);
+
+        // Act
+        Task<ConsoleKeyInfo> read = terminal.ReadKeyAsync();
+
+        // Assert
+        Assert.True(read.IsCompleted);
+        Assert.Equal(y, await read);
+    }
 }
