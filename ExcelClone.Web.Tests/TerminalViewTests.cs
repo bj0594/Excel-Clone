@@ -37,4 +37,18 @@ public class TerminalViewTests : BunitContext
         // Assert
         Assert.Equal("ab", view.Find(".line span.c-yellow").TextContent);
     }
+
+    [Fact]
+    public void TerminalView_CursorVisible_MarksTheCursor()
+    {
+        // Arrange
+        _terminal.CursorVisible = true;
+        _terminal.Write("ab");
+
+        // Act
+        var view = Render<TerminalView>(parameters => parameters.Add(v => v.Terminal, _terminal));
+
+        // Assert
+        Assert.Single(view.FindAll(".cursor"));
+    }
 }
