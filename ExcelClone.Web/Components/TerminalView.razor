@@ -1,4 +1,4 @@
-<div class="terminal" tabindex="0">
+<div class="terminal" tabindex="0" @onkeydown="OnKeyDown">
     <div class="screen">
         @for (int top = 0; top < UsedLines(); top++)
         {
@@ -32,4 +32,15 @@
 
     private static string ClassFor(TerminalSegment segment) =>
         $"c-{segment.Color.ToString().ToLowerInvariant()}" + (segment.IsCursor ? " cursor" : "");
+
+    private void OnKeyDown(KeyboardEventArgs e) => Send(e.Key, e.ShiftKey);
+
+    private void Send(string key, bool shift)
+    {
+        ConsoleKeyInfo? consoleKey = BrowserKeys.FromBrowser(key, shift);
+        if (consoleKey is not null)
+        {
+            Terminal.Press(consoleKey.Value);
+        }
+    }
 }
