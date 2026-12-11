@@ -94,4 +94,18 @@ public class TerminalViewTests : BunitContext
         Assert.Equal('a', (await _terminal.ReadKeyAsync()).KeyChar);
         Assert.Equal('b', (await _terminal.ReadKeyAsync()).KeyChar);
     }
+
+    [Fact]
+    public void TerminalView_TerminalWaitsForAKey_ShowsWhatWasWritten()
+    {
+        // Arrange
+        var view = Render<TerminalView>(parameters => parameters.Add(v => v.Terminal, _terminal));
+
+        // Act
+        _terminal.Write("later");
+        _ = _terminal.ReadKeyAsync();
+
+        // Assert
+        view.WaitForAssertion(() => Assert.Equal("later", view.Find(".line").TextContent));
+    }
 }
