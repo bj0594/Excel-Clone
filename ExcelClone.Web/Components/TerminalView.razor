@@ -12,9 +12,30 @@
     </div>
 </div>
 
+@* On a phone there are no arrow keys, so the keys the program uses are buttons here. They only show on a touch screen. *@
+<div class="touch">
+    <div class="touch-keys">
+        @foreach ((string name, string label) in TouchKeys)
+        {
+            <button type="button" data-key="@name" @onclick="() => PressNamed(name)">@label</button>
+        }
+    </div>
+</div>
+
 @code {
     [Parameter, EditorRequired]
     public BufferTerminal Terminal { get; set; } = default!;
+
+    private static readonly (string Name, string Label)[] TouchKeys =
+    [
+        ("ArrowUp", "↑"),
+        ("ArrowDown", "↓"),
+        ("ArrowLeft", "←"),
+        ("ArrowRight", "→"),
+        ("Enter", "Enter"),
+        ("Escape", "Esc"),
+        ("Backspace", "⌫"),
+    ];
 
     // The lines down to the last one with something on it, so the empty rows below are not shown.
     private int UsedLines()
@@ -43,4 +64,6 @@
             Terminal.Press(consoleKey.Value);
         }
     }
+
+    private void PressNamed(string name) => Send(name, false);
 }
