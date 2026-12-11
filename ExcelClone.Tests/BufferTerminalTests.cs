@@ -64,4 +64,18 @@ public class BufferTerminalTests
         Assert.Equal("e", terminal.Line(0));
         Assert.Equal("", terminal.Line(1));
     }
+
+    [Fact]
+    public void Write_PastTheRightEdge_GoesOnOnTheNextLine()
+    {
+        // Arrange
+        var terminal = new BufferTerminal(3, 2);
+
+        // Act
+        terminal.Write("abcd");
+
+        // Assert
+        Assert.Equal("abc", terminal.Line(0));
+        Assert.Equal("d", terminal.Line(1));
+    }
 }
