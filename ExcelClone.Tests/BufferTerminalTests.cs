@@ -128,4 +128,21 @@ public class BufferTerminalTests
             new[] { new TerminalSegment("a", BufferTerminal.DefaultColor, false), new TerminalSegment("b", BufferTerminal.DefaultColor, true) },
             terminal.Segments(0));
     }
+
+    [Fact]
+    public async Task ReadKeyAsync_NoKeyYet_WaitsUntilAKeyIsPressed()
+    {
+        // Arrange
+        var terminal = new BufferTerminal(10, 3);
+        var enter = new ConsoleKeyInfo('\r', ConsoleKey.Enter, false, false, false);
+
+        // Act
+        Task<ConsoleKeyInfo> read = terminal.ReadKeyAsync();
+        bool doneBefore = read.IsCompleted;
+        terminal.Press(enter);
+
+        // Assert
+        Assert.False(doneBefore);
+        Assert.Equal(enter, await read);
+    }
 }
