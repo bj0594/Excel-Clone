@@ -1,6 +1,27 @@
-@* Shows a BufferTerminal, and sends the keys to it. The test for it comes first. *@
+<div class="terminal" tabindex="0">
+    <div class="screen">
+        @for (int top = 0; top < UsedLines(); top++)
+        {
+            <div class="line">@Terminal.Line(top)</div>
+        }
+    </div>
+</div>
 
 @code {
     [Parameter, EditorRequired]
     public BufferTerminal Terminal { get; set; } = default!;
+
+    // The lines down to the last one with something on it, so the empty rows below are not shown.
+    private int UsedLines()
+    {
+        for (int top = Terminal.Height - 1; top >= 0; top--)
+        {
+            if (Terminal.Segments(top).Count > 0)
+            {
+                return top + 1;
+            }
+        }
+
+        return 0;
+    }
 }
