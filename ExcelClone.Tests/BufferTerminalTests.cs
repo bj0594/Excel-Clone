@@ -17,4 +17,19 @@ public class BufferTerminalTests
         // Assert
         Assert.Equal("ab", terminal.Line(0));
     }
+
+    [Fact]
+    public void WriteLine_Text_NextWriteStartsOnTheNextLine()
+    {
+        // Arrange
+        var terminal = new BufferTerminal(10, 3);
+
+        // Act
+        terminal.WriteLine("ab");
+        terminal.Write("c");
+
+        // Assert
+        Assert.Equal("ab", terminal.Line(0));
+        Assert.Equal("c", terminal.Line(1));
+    }
 }
