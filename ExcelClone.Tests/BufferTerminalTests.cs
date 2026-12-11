@@ -78,4 +78,18 @@ public class BufferTerminalTests
         Assert.Equal("abc", terminal.Line(0));
         Assert.Equal("d", terminal.Line(1));
     }
+
+    [Fact]
+    public void Write_BelowTheLastLine_IsLeftOut()
+    {
+        // Arrange
+        var terminal = new BufferTerminal(3, 2);
+
+        // Act
+        terminal.Write("abcdefgh");
+
+        // Assert
+        Assert.Equal("abc", terminal.Line(0));
+        Assert.Equal("def", terminal.Line(1));
+    }
 }
