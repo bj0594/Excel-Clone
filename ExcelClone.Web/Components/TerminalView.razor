@@ -31,5 +31,5 @@
     }
 
     private static string ClassFor(TerminalSegment segment) =>
-        $"c-{segment.Color.ToString().ToLowerInvariant()}";
+        $"c-{segment.Color.ToString().ToLowerInvariant()}" + (segment.IsCursor ? " cursor" : "");
 }
