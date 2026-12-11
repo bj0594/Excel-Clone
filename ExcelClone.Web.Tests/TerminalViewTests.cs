@@ -79,4 +79,19 @@ public class TerminalViewTests : BunitContext
         // Assert
         Assert.Equal(ConsoleKey.Enter, (await read).Key);
     }
+
+    [Fact]
+    public async Task TerminalView_TextTypedAndSent_PressesEachCharacter()
+    {
+        // Arrange
+        var view = Render<TerminalView>(parameters => parameters.Add(v => v.Terminal, _terminal));
+
+        // Act
+        view.Find("input.type-box").Input("ab");
+        view.Find("button.send").Click();
+
+        // Assert
+        Assert.Equal('a', (await _terminal.ReadKeyAsync()).KeyChar);
+        Assert.Equal('b', (await _terminal.ReadKeyAsync()).KeyChar);
+    }
 }
