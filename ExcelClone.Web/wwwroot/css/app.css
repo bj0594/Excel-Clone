@@ -170,4 +170,16 @@ body {
         background: var(--accent);
         color: #161616;
     }
+
+    /* Inside another page on a phone, the demo is only a preview, and a tap opens it on its own:
+       no keys for a touch screen, and no scroll bars */
+    html.embedded .touch {
+        display: none;
+    }
+
+    html.embedded,
+    html.embedded body,
+    html.embedded .screen {
+        overflow: hidden;
+    }
 }

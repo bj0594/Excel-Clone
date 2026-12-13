@@ -24,6 +24,12 @@
         // The arrow keys, space and the page keys belong to the program while the terminal has focus.
         // Without this, they also scroll the page, and the portfolio page around the demo.
         // Click outside the terminal to use them on the page again.
+        // Inside another page (the window on the portfolio site), the demo is a preview. On a phone it
+        // is too small to use there, so the keys for a touch screen are left out (see app.css).
+        if (window.self !== window.top) {
+            document.documentElement.classList.add("embedded");
+        }
+
         const terminalKeys = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " ", "PageUp", "PageDown", "Home", "End"];
         document.addEventListener("keydown", e => {
             if (terminalKeys.includes(e.key) && e.target instanceof Element && e.target.closest(".terminal")) {
