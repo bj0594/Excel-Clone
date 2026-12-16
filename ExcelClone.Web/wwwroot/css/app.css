@@ -184,16 +184,33 @@ body {
     }
 }
 
-/* A phone held upright: the screen is narrow, so a line under the keys says how to get bigger text */
+/* A phone held upright: the screen fills the phone, and the keys stay at the bottom, where the thumb is.
+   The text is as big as a table with three columns allows, and a wider table can be scrolled sideways.
+   A line under the keys says how to get bigger text */
 @media (hover: none) and (pointer: coarse) and (orientation: portrait) {
+    html:not(.embedded) #app {
+        display: flex;
+        flex-direction: column;
+        min-height: 100dvh;
+    }
+
     .terminal {
-        font-size: clamp(7px, 2vw, 12px);
+        flex: 1;
+        padding: 0.75rem;
+        font-size: clamp(9px, 2.75vw, 13px);
+    }
+
+    .touch {
+        position: sticky;
+        bottom: 0;
+        padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+        background: var(--bg);
     }
 
     .touch::after {
         content: "Turn the phone sideways for bigger text";
         color: var(--muted);
-        font-size: 0.85rem;
+        font-size: 0.75rem;
         text-align: center;
     }
 }
