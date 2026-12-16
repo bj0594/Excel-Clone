@@ -80,11 +80,11 @@ body {
     background: var(--muted);
 }
 
-/* Until the terminal has focus, a line at the top says how to use it */
+/* Until the terminal has focus, a line at the bottom says how to use it. At the top it covered the right end of a wide screen */
 .hint {
     position: absolute;
-    top: 0.6rem;
     right: 1rem;
+    bottom: 0.6rem;
     margin: 0;
     padding: 0.2rem 0.6rem;
     border: 1px solid var(--line);
@@ -181,5 +181,69 @@ body {
     html.embedded body,
     html.embedded .screen {
         overflow: hidden;
+    }
+}
+
+/* A phone held upright: the screen is narrow, so a line under the keys says how to get bigger text */
+@media (hover: none) and (pointer: coarse) and (orientation: portrait) {
+    .terminal {
+        font-size: clamp(7px, 2vw, 12px);
+    }
+
+    .touch::after {
+        content: "Turn the phone sideways for bigger text";
+        color: var(--muted);
+        font-size: 0.85rem;
+        text-align: center;
+    }
+}
+
+/* A phone held sideways: the keys go to the right of the screen, so the screen and the keys fit without scrolling */
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) {
+    #app {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 12.5rem;
+        align-items: start;
+    }
+
+    html.embedded #app {
+        display: block;
+    }
+
+    .terminal {
+        font-size: clamp(7px, 1.5vw, 13px);
+    }
+
+    .touch {
+        position: sticky;
+        top: 0;
+        grid-template-columns: minmax(0, 1fr);
+        align-content: start;
+        min-width: 0;
+        min-height: 100vh;
+        padding: 0.75rem;
+        border-top: none;
+        border-left: 1px solid var(--line);
+    }
+
+    /* The arrows as a cross, like on a keyboard */
+    .touch-keys {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-areas:
+            "escape up backspace"
+            "left down right"
+            "enter enter enter";
+    }
+
+    .touch-keys [data-key="Escape"] { grid-area: escape; }
+    .touch-keys [data-key="ArrowUp"] { grid-area: up; }
+    .touch-keys [data-key="Backspace"] { grid-area: backspace; }
+    .touch-keys [data-key="ArrowLeft"] { grid-area: left; }
+    .touch-keys [data-key="ArrowDown"] { grid-area: down; }
+    .touch-keys [data-key="ArrowRight"] { grid-area: right; }
+    .touch-keys [data-key="Enter"] { grid-area: enter; }
+
+    .type-row {
+        flex-direction: column;
     }
 }
