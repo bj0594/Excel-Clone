@@ -42,6 +42,12 @@
         // Upright, and on a PC, the size in app.css is used.
         const sideways = window.matchMedia("(hover: none) and (pointer: coarse) and (orientation: landscape)");
 
+        // The width and the text size of the last screen. A screen as wide as the last one (the same game, the same table)
+        // keeps the size or gets a smaller one, never a bigger one. So the frame stays still when a screen is a few lines
+        // shorter for a moment, like the hit in the battle. A new width, or turning the phone, starts over.
+        let lastWidth = null;
+        let lastSize = null;
+
         function fitScreen() {
             const terminal = document.querySelector(".terminal");
             const screen = terminal && terminal.querySelector(".screen");
@@ -61,7 +67,14 @@
             const size = screen.getBoundingClientRect();
             screen.style.width = "";
             const fit = 10 * Math.min(roomWidth / size.width, roomHeight / size.height);
-            terminal.style.fontSize = Math.max(5, Math.min(16, Math.floor(fit * 10) / 10)) + "px";
+            const width = Math.round(size.width);
+            let fitted = Math.max(5, Math.min(16, Math.floor(fit * 10) / 10));
+            if (width === lastWidth && fitted > lastSize) {
+                fitted = lastSize;
+            }
+            lastWidth = width;
+            lastSize = fitted;
+            terminal.style.fontSize = fitted + "px";
         }
 
         let fitQueued = false;
@@ -76,8 +89,13 @@
         }
 
         new MutationObserver(queueFit).observe(document.getElementById("app"), { childList: true, subtree: true, characterData: true });
-        window.addEventListener("resize", queueFit);
-        sideways.addEventListener("change", queueFit);
+        function startOver() {
+            lastWidth = null;
+            queueFit();
+        }
+
+        window.addEventListener("resize", startOver);
+        sideways.addEventListener("change", startOver);
     </script>
     <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
 </body>
