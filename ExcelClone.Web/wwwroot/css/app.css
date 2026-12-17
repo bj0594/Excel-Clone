@@ -227,6 +227,7 @@ body {
         display: block;
     }
 
+    /* A start size: the script in index.html sets the size so the whole screen fits beside the keys. */
     .terminal {
         font-size: clamp(7px, 1.5vw, 13px);
     }

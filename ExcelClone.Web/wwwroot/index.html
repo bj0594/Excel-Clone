@@ -36,6 +36,48 @@
                 e.preventDefault();
             }
         });
+
+        // A phone held sideways: the text size is set so the whole screen of the program fits beside the keys,
+        // as wide and as high as it is now. It follows each new screen (a bigger table, the battle), and turning the phone.
+        // Upright, and on a PC, the size in app.css is used.
+        const sideways = window.matchMedia("(hover: none) and (pointer: coarse) and (orientation: landscape)");
+
+        function fitScreen() {
+            const terminal = document.querySelector(".terminal");
+            const screen = terminal && terminal.querySelector(".screen");
+            if (!screen) {
+                return;
+            }
+            if (!sideways.matches || document.documentElement.classList.contains("embedded")) {
+                terminal.style.fontSize = "";
+                return;
+            }
+            const style = getComputedStyle(terminal);
+            const roomWidth = terminal.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+            const roomHeight = window.innerHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+            // Measured at 10 px: the text is in a monospace font, so its size grows in step with the font size.
+            terminal.style.fontSize = "10px";
+            screen.style.width = "max-content";
+            const size = screen.getBoundingClientRect();
+            screen.style.width = "";
+            const fit = 10 * Math.min(roomWidth / size.width, roomHeight / size.height);
+            terminal.style.fontSize = Math.max(5, Math.min(16, Math.floor(fit * 10) / 10)) + "px";
+        }
+
+        let fitQueued = false;
+        function queueFit() {
+            if (!fitQueued) {
+                fitQueued = true;
+                requestAnimationFrame(() => {
+                    fitQueued = false;
+                    fitScreen();
+                });
+            }
+        }
+
+        new MutationObserver(queueFit).observe(document.getElementById("app"), { childList: true, subtree: true, characterData: true });
+        window.addEventListener("resize", queueFit);
+        sideways.addEventListener("change", queueFit);
     </script>
     <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
 </body>
